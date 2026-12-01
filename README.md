@@ -1,4 +1,4 @@
-# shortcut-virus-cleaner
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme-banner-dark.svg"><img src="docs/readme-banner-light.svg" width="100%" alt="shortcut-virus-cleaner: clean shortcut worms off Windows and USB drives"></picture></p>
 
 [![CI](https://github.com/navyzuu/shortcut-virus-cleaner/actions/workflows/ci.yml/badge.svg)](https://github.com/navyzuu/shortcut-virus-cleaner/actions/workflows/ci.yml)
 
@@ -14,6 +14,27 @@ A lightweight PowerShell utility to remove Windows shortcut worms (VBS/rundll32/
 - Recursively strips hidden and system file attributes (`attrib -s -h -r`).
 - Re-applies system protection to legitimate `System Volume Information` directories.
 - Immunizes the operating system by reassociating `.vbs` files with Notepad and disabling the Windows Script Host engine.
+
+## Getting Started
+
+**Prerequisites**
+
+- Windows 10 or 11
+- PowerShell 5.1 or newer (already included in Windows)
+- An Administrator account, because the cleanup touches `C:\Windows\System32` and Windows Defender settings
+
+**Install**
+
+```powershell
+git clone https://github.com/navyzuu/shortcut-virus-cleaner.git
+cd shortcut-virus-cleaner
+```
+
+You can also download the ZIP from the Code button and extract it. Then follow Usage below.
+
+### Before you run it
+
+Both scripts run as Administrator and change system settings. Read `menu.ps1` and `silent.ps1` first. The one-line `irm ... | iex` commands below download and run code in one step, so only use them against a server you control. If you are unsure, use the local `run.bat` instead.
 
 ## Usage
 
